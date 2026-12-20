@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050C10" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="JGCIAN" />
+    <title>JGCIAN Strangers</title>
+    <meta name="description" content="Ultra-lightweight anonymous college chat, open lobby, and confessions built for students on mobile data." />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb orb-emerald"></div>
+      <div class="ambient-orb orb-cyan"></div>
+    </div>
+
+    <div class="app-frame">
+      <div class="app-shell">
+        <!-- Sticky Top Bar -->
+        <header class="topbar">
+          <button type="button" class="brand-lockup" id="brand-home-btn" aria-label="Go to JGCIAN Strangers home">
+            <span class="brand-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                <path d="M15.5 4.5V14.2C15.5 17.1 13.45 19.2 10.65 19.2C8.35 19.2 6.6 17.95 5.95 16.05" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="15.5" cy="4.5" r="1.4" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="brand-name">JGCIAN Strangers</span>
+          </button>
+
+          <div class="topbar-status" aria-live="polite">
+            <span class="online-pill" id="online-pill">
+              <span class="online-count" id="online-count">0</span>
+              <span class="online-label">Online</span>
+            </span>
+            <span class="health-dot is-connecting" id="health-dot" role="img" aria-label="Connecting to server" title="Connecting"></span>
+          </div>
+        </header>
+
+        <!-- Dismissible Admin Notice Banner -->
+        <aside class="notice-banner type-info" id="notice-banner" role="status" aria-live="polite" hidden>
+          <span class="notice-banner-icon" id="notice-banner-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+              <path d="M10 3.2A4.8 4.8 0 0 0 5.2 8v3.1L3.6 13.4c-.3.45.02 1.1.57 1.1h11.66c.55 0 .87-.65.57-1.1L14.8 11.1V8A4.8 4.8 0 0 0 10 3.2Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+              <path d="M8.1 15.2a2 2 0 0 0 3.8 0" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+            </svg>
+          </span>
+          <div class="notice-banner-body">
+            <p class="notice-banner-title" id="notice-banner-title" hidden></p>
+            <p class="notice-banner-message" id="notice-banner-message"></p>
+          </div>
+          <button type="button" class="notice-banner-close" id="notice-banner-close" aria-label="Dismiss notice">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </aside>
+
+        <!-- Floating Connection Status Pill (hidden when connected) -->
+        <div class="conn-pill" id="conn-pill" role="status" aria-live="polite" hidden>
+          <span class="conn-pill-dot" aria-hidden="true"></span>
+          <span id="conn-pill-text">Reconnecting...</span>
+        </div>
+
+        <!-- Main View Region -->
+        <main class="main-content" id="main-content">
+          <!-- VIEW 1: HOME -->
+          <section class="view is-active" id="view-home" aria-label="Home">
+            <div class="home-hero">
+              <div class="eyebrow-badge">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                  <path d="M8 1.5L13.5 4V8C13.5 11.4 11.15 13.85 8 14.75C4.85 13.85 2.5 11.4 2.5 8V4L8 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+                <span>EXCLUSIVE CAMPUS SPACE</span>
+              </div>
+
+              <h1 class="hero-title">
+                Every stranger is a <span class="gradient-text">story waiting.</span>
+              </h1>
+
+              <p class="hero-tagline">
+                Fast, anonymous student chats built to sip mobile data. No signup, no profiles, just real campus adda.
+              </p>
+
+              <div class="adda-banner" id="adda-banner">
+                <span class="adda-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none">
+                    <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M10 6.2V10.2L12.6 11.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="adda-text">Campus Adda Hour: 9:00 PM – 11:00 PM</span>
+                <span class="adda-state" id="adda-state">Nightly</span>
+              </div>
+            </div>
+
+            <!-- Primary CTA: Instant Random 1-on-1 Chat -->
+            <button type="button" class="cta-primary" id="start-random-btn">
+              <span class="cta-text">Start Random Chat</span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+                  <path d="M4.5 10H15.5M11 5.5L15.5 10L11 14.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+
+            <!-- Full-Width Open Lobby Action -->
+            <button type="button" class="glass-card lobby-wide-btn" id="open-lobby-btn">
+              <span class="lobby-wide-left">
+                <span class="duo-icon icon-emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none">
+                    <path d="M5 18.5L6.5 14.8C5.5 13.7 5 12.2 5 10.6C5 7.2 8.1 4.5 12 4.5C15.9 4.5 19 7.2 19 10.6C19 14 15.9 16.7 12 16.7C10.8 16.7 9.7 16.4 8.7 15.9L5 18.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="lobby-wide-meta">
+                  <span class="duo-title">Open Lobby</span>
+                  <span class="duo-sub">Group campus adda</span>
+                </span>
+              </span>
+              <span class="live-count-chip" id="lobby-card-count">0 active</span>
+            </button>
+
+            <!-- Compact Safety Notice -->
+            <div class="glass-card safety-card">
+              <span class="safety-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                  <path d="M12 3L19 6V11.2C19 15.8 16.05 19.35 12 20.8C7.95 19.35 5 15.8 5 11.2V6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M9.2 12L11.2 14L15 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <p class="safety-copy">
+                Zero chat history saved on servers. Never share your phone number, address, or student ID with strangers.
+                <button type="button" class="inline-link" id="safety-rules-link">Read rules</button>
+              </p>
+            </div>
+
+            <footer class="jgc-footer">
+              <div class="jgc-footer-brand">JGCIAN Strangers</div>
+              <div class="jgc-footer-sub">Only for JGCIANs</div>
+              <div class="jgc-footer-credit">
+                <span>Made with</span>
+                <svg class="jgc-footer-heart" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                  <path fill="#f43f5e" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>by <strong class="jgc-footer-author">ZeRoX</strong></span>
+              </div>
+              <div class="jgc-footer-note">An independent student project.</div>
+            </footer>
+          </section>
+
+          <!-- VIEW 2: SEARCHING -->
+          <section class="view" id="view-searching" aria-label="Searching for a stranger">
+            <div class="search-stage glass-card">
+              <div class="radar-wrap" aria-hidden="true">
+                <span class="radar-ring ring-1"></span>
+                <span class="radar-ring ring-2"></span>
+                <span class="radar-core">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+                    <path d="M5 18.5L6.5 14.8C5.5 13.7 5 12.2 5 10.6C5 7.2 8.1 4.5 12 4.5C15.9 4.5 19 7.2 19 10.6C19 14 15.9 16.7 12 16.7C10.8 16.7 9.7 16.4 8.7 15.9L5 18.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+
+              <h1 class="view-title">Finding a JGCIAN…</h1>
+              <p class="view-sub" id="search-criteria-text">Pairing you with an anonymous stranger</p>
+
+              <div class="search-stats">
+                <div class="search-stat">
+                  <span class="stat-val" id="search-timer">00:00</span>
+                  <span class="stat-key">Wait time</span>
+                </div>
+                <div class="stat-divider" aria-hidden="true"></div>
+                <div class="search-stat">
+                  <span class="stat-val" id="search-queue-count">1</span>
+                  <span class="stat-key">In queue</span>
+                </div>
+              </div>
+
+              <p class="search-hint">
+                Stay on this screen to connect the moment another student joins. Tip: 9–11 PM is peak Campus Adda Hour.
+              </p>
+
+              <div class="search-actions">
+                <button type="button" class="btn-secondary" id="cancel-search-btn">Cancel Search</button>
+                <button type="button" class="btn-ghost" id="search-to-lobby-btn">Join Open Lobby</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 3: ACTIVE 1-ON-1 CHAT -->
+          <section class="view view-chat" id="view-chat" aria-label="Active private chat">
+            <div class="glass-card chat-header-bar">
+              <div class="partner-info">
+                <span class="partner-avatar" id="partner-avatar" aria-hidden="true">S</span>
+                <div class="partner-meta">
+                  <div class="partner-name" id="partner-name">Campus Stranger</div>
+                  <div class="partner-sub" id="partner-sub">Connected · Anonymous</div>
+                </div>
+              </div>
+              <div class="chat-header-actions">
+                <button type="button" class="btn-chip btn-chip-warn" id="report-chat-btn" aria-label="Report stranger">Report</button>
+                <button type="button" class="btn-chip" id="next-stranger-btn" aria-label="Find next stranger">Next</button>
+                <button type="button" class="btn-chip btn-chip-danger" id="leave-chat-btn" aria-label="Leave current chat">Leave</button>
+              </div>
+            </div>
+
+            <div class="chat-stream glass-card" id="chat-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+
+            <div class="typing-bar" id="chat-typing" hidden>Stranger is typing…</div>
+
+            <form class="composer-bar" id="chat-form" autocomplete="off">
+              <label for="chat-input" class="sr-only">Message stranger</label>
+              <input
+                type="text"
+                id="chat-input"
+                class="composer-input"
+                placeholder="Say hi anonymously…"
+                maxlength="500"
+              />
+              <button type="submit" class="send-btn" id="chat-send-btn" aria-label="Send message">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                  <path d="M3.5 9.8L16.5 4L12.6 16.5L9.4 11.4L3.5 9.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </form>
+          </section>
+
+          <!-- VIEW 4: OPEN LOBBY -->
+          <section class="view view-lobby" id="view-lobby" aria-label="Open campus lobby">
+            <div class="view-intro-row">
+              <div>
+                <h1 class="section-title">Open Lobby</h1>
+                <p class="section-sub">Your alias: <strong id="my-alias-label">Anonymous</strong></p>
+              </div>
+              <span class="live-count-chip" id="lobby-active-badge">0 in room</span>
+            </div>
+
+            <div class="chat-stream glass-card" id="lobby-messages" role="log" aria-live="polite" aria-label="Open lobby messages"></div>
+
+            <form class="composer-bar" id="lobby-form" autocomplete="off">
+              <label for="lobby-input" class="sr-only">Message the open lobby</label>
+              <input
+                type="text"
+                id="lobby-input"
+                class="composer-input"
+                placeholder="Drop a message in Open Lobby…"
+                maxlength="320"
+              />
+              <button type="submit" class="send-btn" id="lobby-send-btn" aria-label="Send lobby message">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                  <path d="M3.5 9.8L16.5 4L12.6 16.5L9.4 11.4L3.5 9.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </form>
+          </section>
+
+          <!-- VIEW 5: CONFESS (Anonymous Campus Wall) -->
+          <section class="view view-confess" id="view-confess" aria-label="Anonymous campus wall">
+            <div class="view-intro-row">
+              <div>
+                <h1 class="section-title">Campus Wall</h1>
+                <p class="section-sub">Anonymous text notes. No names, no judgment.</p>
+              </div>
+              <span class="live-count-chip" id="confess-count-chip">0 notes</span>
+            </div>
+
+            <div class="filter-chips-bar" role="tablist" aria-label="Filter confessions by category">
+              <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-confess-filter="All">All</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-confess-filter="Confession">Confession</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-confess-filter="Funny">Funny</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-confess-filter="Study">Study</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-confess-filter="Campus">Campus</button>
+            </div>
+
+            <div class="confess-feed" id="confess-feed" aria-label="Recent confessions"></div>
+
+            <!-- Floating Compose Button -->
+            <button type="button" class="confess-fab" id="open-confess-fab" aria-label="Write anonymous confession">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+                <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            </button>
+          </section>
+
+          <!-- VIEW 6: RULES -->
+          <section class="view" id="view-rules" aria-label="Safety rules and guidelines">
+            <div class="view-intro-row">
+              <div>
+                <h1 class="section-title">Safety &amp; Rules</h1>
+                <p class="section-sub">Keep JGCIAN Strangers safe, kind, and lightweight.</p>
+              </div>
+            </div>
+
+            <div class="rules-stack">
+              <article class="glass-card rule-card">
+                <span class="rule-index">01</span>
+                <div>
+                  <h2 class="rule-title">Protect Your Identity</h2>
+                  <p class="rule-body">Never share phone numbers, social handles, roll numbers, hostel addresses, or photos in chat or confessions.</p>
+                </div>
+              </article>
+
+              <article class="glass-card rule-card">
+                <span class="rule-index">02</span>
+                <div>
+                  <h2 class="rule-title">Respect Every Student</h2>
+                  <p class="rule-body">Harassment, bullying, hate speech, or naming real classmates in confessions breaks campus trust. Hit Next anytime if a chat feels off.</p>
+                </div>
+              </article>
+
+              <article class="glass-card rule-card">
+                <span class="rule-index">03</span>
+                <div>
+                  <h2 class="rule-title">Zero Chat Logs</h2>
+                  <p class="rule-body">Private 1-on-1 messages pass straight through the live room and vanish the instant either student leaves or taps Next.</p>
+                </div>
+              </article>
+
+              <article class="glass-card rule-card">
+                <span class="rule-index">04</span>
+                <div>
+                  <h2 class="rule-title">Built for Mobile Data</h2>
+                  <p class="rule-body">No heavy frameworks, web fonts, or external media scripts. Every page stays compact so your data pack lasts all week.</p>
+                </div>
+              </article>
+            </div>
+
+            <button type="button" class="cta-primary" id="rules-back-chat-btn">
+              <span class="cta-text">Back to Chat</span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+                  <path d="M4.5 10H15.5M11 5.5L15.5 10L11 14.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+          </section>
+        </main>
+
+        <!-- Floating Bottom Navigation Dock -->
+        <nav class="bottom-dock" aria-label="Primary navigation">
+          <button type="button" class="dock-item is-active" data-tab="chat" aria-current="page">
+            <span class="dock-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none">
+                <path d="M5 18.5L6.5 14.8C5.5 13.7 5 12.2 5 10.6C5 7.2 8.1 4.5 12 4.5C15.9 4.5 19 7.2 19 10.6C19 14 15.9 16.7 12 16.7C10.8 16.7 9.7 16.4 8.7 15.9L5 18.5Z" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="dock-label">Chat</span>
+          </button>
+
+          <button type="button" class="dock-item" data-tab="lobby">
+            <span class="dock-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none">
+                <circle cx="9" cy="8.5" r="3" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="15.5" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.8" />
+                <path d="M3.8 18.5C4.5 15.3 6.6 13.8 9 13.8C11.4 13.8 13.5 15.3 14.2 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M15.2 14.4C17.4 14.4 19.2 15.6 20 18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="dock-label">Lobby</span>
+          </button>
+
+          <button type="button" class="dock-item" data-tab="confess">
+            <span class="dock-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none">
+                <path d="M12 19.5C12 19.5 4.5 14.8 4.5 9.2C4.5 6.8 6.4 5 8.6 5C10.1 5 11.3 5.8 12 7C12.7 5.8 13.9 5 15.4 5C17.6 5 19.5 6.8 19.5 9.2C19.5 14.8 12 19.5 12 19.5Z" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="dock-label">Confess</span>
+          </button>
+
+          <button type="button" class="dock-item" data-tab="rules">
+            <span class="dock-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none">
+                <path d="M12 3.5L18.5 6.2V11.2C18.5 15.6 15.75 19 12 20.5C8.25 19 5.5 15.6 5.5 11.2V6.2L12 3.5Z" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+                <path d="M9.4 12L11.2 13.8L14.8 10.2" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="dock-label">Rules</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Bottom-Sheet Composer Modal for Confessions -->
+    <dialog class="sheet-dialog bottom-sheet-dialog" id="confess-dialog" aria-labelledby="confess-dialog-title">
+      <form class="sheet-card bottom-sheet-card" id="confess-form" autocomplete="off">
+        <span class="sheet-handle" aria-hidden="true"></span>
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="confess-dialog-title">New Anonymous Note</h2>
+          <button type="button" class="icon-close-btn" id="close-confess-dialog-btn" aria-label="Close confession composer">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <p class="sheet-desc">Text-only note (max 280 chars). One post every 60 seconds to keep the wall clean.</p>
+
+        <div class="sheet-field">
+          <span class="filter-label">Category</span>
+          <div class="pill-row" role="group" aria-label="Confession category">
+            <button type="button" class="filter-pill is-active" data-confess-tag="Confession" aria-pressed="true">Confession</button>
+            <button type="button" class="filter-pill" data-confess-tag="Funny" aria-pressed="false">Funny</button>
+            <button type="button" class="filter-pill" data-confess-tag="Study" aria-pressed="false">Study</button>
+            <button type="button" class="filter-pill" data-confess-tag="Campus" aria-pressed="false">Campus</button>
+          </div>
+        </div>
+
+        <label for="confess-input" class="sr-only">Write your anonymous confession</label>
+        <textarea
+          id="confess-input"
+          class="confess-textarea"
+          rows="4"
+          maxlength="280"
+          placeholder="Drop a confession, joke, study tip, or campus moment…"
+        ></textarea>
+
+        <div class="confess-footer">
+          <span class="char-counter" id="confess-counter">0/280</span>
+          <button type="submit" class="btn-primary-sm" id="confess-submit-btn">Post Anonymously</button>
+        </div>
+        <p class="form-feedback" id="confess-feedback" role="status" aria-live="polite" hidden></p>
+      </form>
+    </dialog>
+
+    <!-- Report Quick-Reason Bottom-Sheet Dialog -->
+    <dialog class="sheet-dialog bottom-sheet-dialog" id="report-dialog" aria-labelledby="report-dialog-title">
+      <form class="sheet-card bottom-sheet-card" id="report-form">
+        <span class="sheet-handle" aria-hidden="true"></span>
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="report-dialog-title">Report Stranger</h2>
+          <button type="button" class="icon-close-btn" id="close-report-dialog-btn" aria-label="Close report dialog">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <p class="sheet-desc">Pick a reason below. The last 20 messages are attached for moderation review and the chat will close.</p>
+        <div class="report-reasons" role="group" aria-label="Report reason">
+          <button type="button" class="reason-btn" data-report-reason="Harassment">Harassment</button>
+          <button type="button" class="reason-btn" data-report-reason="Spam">Spam</button>
+          <button type="button" class="reason-btn" data-report-reason="Sharing Personal Info">Sharing Personal Info</button>
+          <button type="button" class="reason-btn" data-report-reason="Other">Other</button>
+        </div>
+        <p class="form-feedback" id="report-feedback" role="status" aria-live="polite" hidden></p>
+      </form>
+    </dialog>
+
+    <!-- Optional Campus Access Gate Overlay (shown only when INVITE_CODE is configured) -->
+    <div class="gate-overlay" id="invite-gate" hidden aria-modal="true" role="dialog" aria-labelledby="gate-title">
+      <form class="glass-card gate-card" id="invite-gate-form" autocomplete="off">
+        <div class="eyebrow-badge">CAMPUS ACCESS GATE</div>
+        <h2 class="gate-title" id="gate-title">Enter Weekly College Code</h2>
+        <p class="gate-desc">JGCIAN Strangers is reserved for current students. Ask your campus circle for this week’s code.</p>
+        <label for="invite-code-input" class="sr-only">Weekly college invite code</label>
+        <input
+          type="text"
+          id="invite-code-input"
+          class="composer-input gate-input"
+          placeholder="Enter invite code…"
+          maxlength="64"
+          required
+        />
+        <p class="form-feedback" id="invite-feedback" role="status" aria-live="polite" hidden></p>
+        <button type="submit" class="cta-primary" id="invite-submit-btn">
+          <span class="cta-text">Unlock Campus Chat</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+              <path d="M4.5 10H15.5M11 5.5L15.5 10L11 14.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Real-Time Admin Notice Pop-up Alert -->
+    <dialog class="sheet-dialog notice-popup-dialog" id="notice-popup-dialog" aria-labelledby="notice-popup-title" aria-describedby="notice-popup-message">
+      <div class="sheet-card notice-popup-card type-info" id="notice-popup-card">
+        <div class="notice-popup-top">
+          <span class="notice-popup-badge" id="notice-popup-badge">Info</span>
+          <button type="button" class="icon-close-btn notice-popup-x" id="notice-popup-x" aria-label="Close notice">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <h2 class="notice-popup-title" id="notice-popup-title">Campus Notice</h2>
+        <p class="notice-popup-message" id="notice-popup-message"></p>
+        <button type="button" class="btn-primary-sm notice-popup-btn" id="notice-popup-close">Got it / বন্ধ করুন</button>
+      </div>
+    </dialog>
+
+    <!-- Non-blocking Toast Notice -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

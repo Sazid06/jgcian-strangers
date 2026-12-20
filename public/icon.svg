@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="JGCIAN Strangers">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07191A" />
+      <stop offset="100%" stop-color="#050C10" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10F29A" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="18" y="18" width="476" height="476" rx="96" fill="none" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="10" />
+  <path d="M322 126V298C322 356 281 398 225 398C180 398 145 373 132 335" fill="none" stroke="url(#accent)" stroke-width="48" stroke-linecap="round" />
+  <circle cx="322" cy="126" r="26" fill="#10F29A" />
+</svg>

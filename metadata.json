@@ -1,0 +1,6 @@
+{
+  "name": "JGCIAN Strangers",
+  "description": "Ultra-lightweight anonymous college chat, open lobby, and confessions built for students on mobile data.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

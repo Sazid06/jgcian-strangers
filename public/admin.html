@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050C10" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Moderation — JGCIAN Strangers</title>
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-glow glow-emerald"></div>
+      <div class="ambient-glow glow-cyan"></div>
+    </div>
+
+    <div class="admin-shell">
+      <!-- LOGIN VIEW -->
+      <main class="login-stage" id="login-view">
+        <form class="glass-card login-card" id="login-form" autocomplete="off">
+          <div class="brand-lockup">
+            <span class="brand-badge" aria-hidden="true">J</span>
+            <div>
+              <h1 class="brand-title">JGCIAN Strangers</h1>
+              <p class="brand-sub">Moderation Panel</p>
+            </div>
+          </div>
+
+          <p class="login-desc">Sign in with your server admin key to review reports, moderate confessions, and manage bans.</p>
+
+          <div class="field-group">
+            <label for="admin-key-input" class="field-label">Admin Key</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="admin-key-input"
+                class="input-control password-input"
+                placeholder="Enter ADMIN_KEY…"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-pw-btn"
+                id="toggle-pw-btn"
+                aria-label="Show admin key"
+                aria-pressed="false"
+              >
+                <svg class="eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                  <path d="M2.5 12C4.5 7.5 8 5.2 12 5.2C16 5.2 19.5 7.5 21.5 12C19.5 16.5 16 18.8 12 18.8C8 18.8 4.5 16.5 2.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true" hidden>
+                  <path d="M3 3L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M10.6 5.4C11.1 5.3 11.5 5.2 12 5.2C16 5.2 19.5 7.5 21.5 12C20.8 13.6 19.8 14.9 18.6 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M6.4 7.7C4.8 8.8 3.5 10.2 2.5 12C4.5 16.5 8 18.8 12 18.8C13.7 18.8 15.3 18.4 16.7 17.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary" id="login-submit-btn">
+            <span>Unlock Console</span>
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+              <path d="M4.5 10H15.5M11 5.5L15.5 10L11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <a href="/" class="back-home-link">← Back to JGCIAN Strangers</a>
+        </form>
+      </main>
+
+      <!-- DASHBOARD VIEW -->
+      <div class="dashboard-stage" id="dashboard-view" hidden>
+        <header class="admin-topbar">
+          <div class="topbar-brand">
+            <span class="brand-badge sm" aria-hidden="true">J</span>
+            <div>
+              <span class="topbar-title">Moderation</span>
+              <div class="topbar-meta-row">
+                <span class="topbar-sub">JGCIAN Strangers</span>
+                <span class="storage-pill" id="storage-mode-pill" title="Data resets when the server restarts">Storage: Memory (v1)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="icon-action-btn" id="refresh-btn" aria-label="Refresh overview" title="Refresh">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M20 11A8 8 0 1 0 18.3 16.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                <path d="M20 5V11H14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="icon-action-btn danger" id="logout-btn" aria-label="Log out" title="Log out">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M10 4H6C4.9 4 4 4.9 4 6V18C4 19.1 4.9 20 6 20H10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                <path d="M15 8L19 12L15 16M19 12H9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Live Metric Pills -->
+        <section class="stats-strip" aria-label="Live server statistics">
+          <div class="stat-pill">
+            <span class="stat-dot dot-emerald" aria-hidden="true"></span>
+            <span class="stat-value" id="stat-online">0</span>
+            <span class="stat-label">Online</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-dot dot-cyan" aria-hidden="true"></span>
+            <span class="stat-value" id="stat-lobby">0</span>
+            <span class="stat-label">Lobby</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-dot dot-amber" aria-hidden="true"></span>
+            <span class="stat-value" id="stat-reports">0</span>
+            <span class="stat-label">Reports</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-dot dot-rose" aria-hidden="true"></span>
+            <span class="stat-value" id="stat-bans">0</span>
+            <span class="stat-label">Active Bans</span>
+          </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="tab-bar tab-bar-4" role="tablist" aria-label="Moderation sections">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="reports">
+            <span>Reports</span>
+            <span class="tab-count" id="tab-reports-count">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="confessions">
+            <span>Confess</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="bans">
+            <span>Bans</span>
+            <span class="tab-count" id="tab-bans-count">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="notices">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="M10 3C7.2 3 5.5 4.9 5.5 7.5V11L4 13.5H16L14.5 11V7.5C14.5 4.9 12.8 3 10 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+              <path d="M8.2 15.5C8.5 16.4 9.2 17 10 17C10.8 17 11.5 16.4 11.8 15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <span>Notices</span>
+            <span class="tab-count" id="tab-notices-count">0</span>
+          </button>
+        </nav>
+
+        <main class="panel-main">
+          <!-- TAB 1: REPORTS -->
+          <section class="tab-panel is-active" id="panel-reports" role="tabpanel" aria-label="User reports">
+            <div class="card-list" id="reports-list"></div>
+          </section>
+
+          <!-- TAB 2: CONFESSIONS -->
+          <section class="tab-panel" id="panel-confessions" role="tabpanel" aria-label="Campus confessions">
+            <div class="filter-row" role="tablist" aria-label="Filter confessions by category">
+              <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="All">All</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="Confession">Confession</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="Funny">Funny</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="Study">Study</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="Campus">Campus</button>
+            </div>
+            <div class="card-list" id="confessions-list"></div>
+          </section>
+
+          <!-- TAB 3: BANS -->
+          <section class="tab-panel" id="panel-bans" role="tabpanel" aria-label="Active bans and mutes">
+            <form class="glass-card manual-ban-card" id="manual-ban-form" autocomplete="off">
+              <h2 class="card-heading">Manual Ban / Mute</h2>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="ban-client-id" class="field-label">Client ID</label>
+                  <input
+                    type="text"
+                    id="ban-client-id"
+                    class="input-control mono-input"
+                    placeholder="e.g. a1b2c3d4-…"
+                    minlength="3"
+                    maxlength="64"
+                    required
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="ban-duration" class="field-label">Duration</label>
+                  <select id="ban-duration" class="input-control">
+                    <option value="30" data-type="mute">Mute · 30 minutes</option>
+                    <option value="60" data-type="ban">Ban · 1 hour</option>
+                    <option value="1440" data-type="ban" selected>Ban · 24 hours</option>
+                    <option value="10080" data-type="ban">Ban · 7 days</option>
+                    <option value="0" data-type="permanent">Permanent Ban</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="ban-reason" class="field-label">Reason (optional)</label>
+                <input
+                  type="text"
+                  id="ban-reason"
+                  class="input-control"
+                  placeholder="Harassment, spam, sharing personal info…"
+                  maxlength="140"
+                />
+              </div>
+              <button type="submit" class="btn-action btn-ban" id="manual-ban-submit">Apply Restriction</button>
+            </form>
+
+            <div class="section-label">Active Restrictions</div>
+            <div class="card-list" id="bans-list"></div>
+          </section>
+
+          <!-- TAB 4: NOTICES / GLOBAL BROADCAST -->
+          <section class="tab-panel" id="panel-notices" role="tabpanel" aria-label="Admin notices and broadcasts">
+            <form class="glass-card manual-ban-card" id="notice-form" autocomplete="off">
+              <h2 class="card-heading">Broadcast Notice</h2>
+
+              <div class="field-group">
+                <label for="notice-title-input" class="field-label">Title (Optional)</label>
+                <input
+                  type="text"
+                  id="notice-title-input"
+                  class="input-control"
+                  placeholder="e.g. Campus Adda Tonight!"
+                  maxlength="60"
+                />
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label for="notice-message-input" class="field-label">Message</label>
+                  <span class="char-counter" id="notice-char-count">0/280</span>
+                </div>
+                <textarea
+                  id="notice-message-input"
+                  class="input-control textarea-control"
+                  rows="3"
+                  maxlength="280"
+                  placeholder="Write an announcement for everyone online and future visitors…"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Type</span>
+                <div class="seg-group" role="group" aria-label="Notice severity type">
+                  <button type="button" class="seg-pill is-active is-info" data-notice-type="info" aria-pressed="true">Info</button>
+                  <button type="button" class="seg-pill is-warning" data-notice-type="warning" aria-pressed="false">Warning</button>
+                  <button type="button" class="seg-pill is-urgent" data-notice-type="urgent" aria-pressed="false">Urgent</button>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="notice-mode-select" class="field-label">Display Mode</label>
+                  <select id="notice-mode-select" class="input-control">
+                    <option value="banner" selected>Top Banner</option>
+                    <option value="popup">Pop-up Alert</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="notice-expiry-select" class="field-label">Expiry</label>
+                  <select id="notice-expiry-select" class="input-control">
+                    <option value="0">No expiry</option>
+                    <option value="1">1 Hour</option>
+                    <option value="6">6 Hours</option>
+                    <option value="24" selected>24 Hours</option>
+                    <option value="168">7 Days</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="notice-replace-checkbox" checked />
+                <span>Replace previous active notice</span>
+              </label>
+
+              <button type="submit" class="btn-primary" id="notice-submit-btn">
+                <span>Send to Everyone</span>
+              </button>
+              <p class="broadcast-hint" id="notice-reach-hint">Reaches 0 online now + future visitors</p>
+            </form>
+
+            <div class="section-label">Notice History</div>
+            <div class="card-list" id="notices-list"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Lightweight Confirmation Dialog -->
+    <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+      <div class="glass-card confirm-card">
+        <h2 class="confirm-title" id="confirm-title">Confirm action</h2>
+        <p class="confirm-message" id="confirm-message"></p>
+        <div class="confirm-actions">
+          <button type="button" class="btn-action btn-ghost" id="confirm-cancel-btn">Cancel</button>
+          <button type="button" class="btn-action btn-danger" id="confirm-ok-btn">Confirm</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Non-blocking Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>
